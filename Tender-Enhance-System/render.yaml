@@ -1,0 +1,37 @@
+services:
+  # PostgreSQL Database
+  - type: pserv
+    name: tender-eval-db
+    plan: free
+    env: postgres
+    databaseName: tender_eval_db
+
+  # API Server + Frontend (single web service)
+  - type: web
+    name: tender-eval-app
+    plan: free
+    runtime: node
+    region: oregon
+    buildCommand: |
+      corepack enable
+      corepack prepare pnpm@latest --activate
+      pnpm install --frozen-lockfile
+      pnpm --filter @workspace/tender-eval run build
+      pnpm --filter @workspace/api-server run build
+    startCommand: pnpm --filter @workspace/db run migrate && cd artifacts/api-server && node --enable-source-maps ./dist/index.mjs
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "8080"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        fromService:
+          name: tender-eval-db
+          type: pserv
+          property: connectionString
+      - key: UPLOAD_DIR
+        value: ./uploads
+      - key: REPORTS_DIR
+        value: ./reports
