@@ -2,6 +2,7 @@ import express, { type Express } from "express";
 import cors from "cors";
 import pinoHttp from "pino-http";
 import path from "path";
+import fs from "fs";
 import { fileURLToPath } from "url";
 import router from "./routes";
 import { logger } from "./lib/logger";
@@ -36,12 +37,17 @@ app.use(express.urlencoded({ extended: true }));
 
 app.use("/api", router);
 
-// Serve frontend static files in production
+// Serve frontend static files in production (only if build exists)
 const frontendDir = path.resolve(__dirname, "../../tender-eval/dist/public");
-app.use(express.static(frontendDir));
-// SPA fallback: serve index.html for all non-API routes
-app.get("*", (_req, res) => {
-  res.sendFile(path.join(frontendDir, "index.html"));
-});
+if (fs.existsSync(frontendDir)) {
+  app.use(express.static(frontendDir));
+  // SPA fallback: Express 5 named wildcard syntax
+  app.get("/{*path}", (_req, res) => {
+    res.sendFile(path.join(frontendDir, "index.html"));
+  });
+  logger.info({ frontendDir }, "Serving frontend static files");
+} else {
+  logger.warn({ frontendDir }, "Frontend build not found, API-only mode");
+}
 
 export default app;
