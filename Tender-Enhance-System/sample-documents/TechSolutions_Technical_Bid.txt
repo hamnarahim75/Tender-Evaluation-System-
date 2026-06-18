@@ -1,0 +1,57 @@
+TECHNICAL BID & SPECIFICATION COMPLIANCE DOCUMENT
+Tech Solutions India
+Tender: IT Infrastructure Upgrade - State Data Center
+
+COMPANY REGISTRATION
+CIN: U72200DL2010PTC198765
+GST: 07AADCT1234E1ZP
+PAN: AADCT1234E
+Registration Date: 15 June 2010
+Registered: Delhi, India
+
+TECHNICAL SPECIFICATIONS COMPLIANCE
+
+The following IT infrastructure equipment is offered, meeting all required technical specifications:
+
+1. DESKTOP COMPUTERS (50 Units)
+   Specification: Intel Core i7-13th Gen, 16GB RAM, 512GB NVMe SSD
+   Brand: Dell OptiPlex 7010
+   Compliance: Meets and exceeds all specified technical requirements
+   BIS Certification: Yes - IS 13252 compliant
+   ISO Quality Standard: ISO 9001:2015
+
+2. SERVERS (5 Units)
+   Specification: Dell PowerEdge R750, Intel Xeon Silver, 64GB ECC RAM, 4TB RAID Storage
+   Technical Standard: ASHRAE A3 compliant, Tier-2 data center ready
+   Compliance: Full specification compliance verified
+
+3. NETWORKING EQUIPMENT (Switches, Routers, Firewall)
+   Brand: Cisco Catalyst Series
+   Specification: 48-port Gigabit switches, 10G uplinks
+   Compliance: Meets all networking infrastructure requirements
+   ISO/IEC 27001 compatible configuration
+
+4. UNINTERRUPTIBLE POWER SUPPLY (UPS)
+   Specification: 10KVA online UPS with 30-minute backup
+   Brand: APC Smart-UPS series
+   Compliance: BEE 5-star rated, meets IS 16242 standard
+
+QUALITY CERTIFICATIONS
+- ISO 9001:2015 (Quality Management)
+- ISO 27001:2013 (Information Security)
+- CMMI Level 3 assessed
+- MeitY empanelled vendor
+
+METHODOLOGY & APPROACH
+Our implementation methodology follows a phased approach:
+Phase 1: Site assessment and preparation (Week 1-2)
+Phase 2: Equipment delivery and installation (Week 3-4)
+Phase 3: Configuration and testing (Week 5-6)
+Phase 4: Training and handover (Week 7)
+Total implementation timeline: 7 weeks (within 30-day requirement)
+
+AFTER-SALES SUPPORT & WARRANTY
+- Comprehensive 3-year onsite warranty on all equipment
+- 4-hour response time SLA for critical failures
+- 24/7 helpdesk support
+- Annual Maintenance Contract (AMC) available post-warranty

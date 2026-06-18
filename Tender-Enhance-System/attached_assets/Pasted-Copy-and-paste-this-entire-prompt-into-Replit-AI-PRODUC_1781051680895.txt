@@ -1,0 +1,351 @@
+Copy and paste this entire prompt into Replit AI:
+
+---
+
+# PRODUCTION READINESS & COMPLETE FUNCTIONALITY AUDIT
+
+Review the ENTIRE Tender Evaluation System and make it behave like a fully functional production-grade web application.
+
+Do NOT create placeholder pages, dummy buttons, unfinished screens, mock actions, or incomplete workflows.
+
+The goal is that every visible UI element performs its intended action correctly.
+
+---
+
+## FULL APPLICATION AUDIT
+
+Perform a complete audit of:
+
+* Frontend
+* Backend
+* API routes
+* Database interactions
+* Navigation
+* Forms
+* File uploads
+* Reports
+* Dashboard
+* Analytics
+* Admin module
+
+Identify and fix all broken functionality.
+
+---
+
+## BUTTON & LINK VALIDATION
+
+Inspect every:
+
+* Button
+* Link
+* Menu Item
+* Sidebar Navigation Item
+* Card Action
+* Table Action
+* Dropdown Option
+* Icon Button
+* Modal Action
+
+Requirements:
+
+* Every button must perform a real action.
+* Every link must navigate correctly.
+* No dead buttons.
+* No broken navigation.
+* No placeholder actions.
+* No "Coming Soon" pages.
+
+If a button exists in the UI, it must work.
+
+---
+
+## ROUTE VALIDATION
+
+Verify that all referenced routes exist and render correctly.
+
+Examples:
+
+```text
+/
+/dashboard
+/tenders
+/tenders/new
+/tenders/:id
+/tenders/:id/report
+/bidders
+/review
+/analytics
+/admin
+/admin/users
+/admin/reports
+/admin/audit-logs
+/admin/settings
+```
+
+If a route is referenced anywhere but does not exist, create it.
+
+No 404 errors should occur inside the application.
+
+---
+
+## CRUD FUNCTIONALITY
+
+Ensure complete Create, Read, Update and Delete functionality.
+
+### Tenders
+
+* Create Tender
+* View Tender
+* Edit Tender
+* Delete Tender
+* Search Tender
+* Filter Tender
+
+### Bidders
+
+* Add Bidder
+* Upload Documents
+* Edit Bidder
+* Delete Bidder
+* View Evaluation
+
+### Evaluations
+
+* Run Evaluation
+* Re-run Evaluation
+* View Details
+* Export Results
+
+### Reports
+
+* Generate Report
+* View Report
+* Download PDF
+* Delete Report
+
+All CRUD operations must persist correctly.
+
+---
+
+## FORM VALIDATION
+
+Every form must include:
+
+* Required field validation
+* User-friendly error messages
+* Success notifications
+* Loading indicators
+* Disabled submit buttons while processing
+
+No form should silently fail.
+
+---
+
+## FILE UPLOAD VALIDATION
+
+Verify file upload workflows.
+
+Supported formats:
+
+* PDF
+* DOCX
+* PNG
+* JPG
+* JPEG
+
+Requirements:
+
+* Upload progress
+* Upload success message
+* Upload failure message
+* Invalid file type handling
+* Large file handling
+
+Uploads must work end-to-end.
+
+---
+
+## DASHBOARD VALIDATION
+
+Verify dashboard statistics are connected to real data.
+
+Check:
+
+* Total Tenders
+* Total Bidders
+* Eligible Bidders
+* Needs Review
+* Reports Generated
+* Average Confidence Score
+
+Dashboard cards should link to the correct pages.
+
+Charts should render real data.
+
+---
+
+## ANALYTICS VALIDATION
+
+Verify all analytics components:
+
+* Pie Charts
+* Bar Charts
+* Line Charts
+* Summary Cards
+
+Requirements:
+
+* No empty containers
+* Proper loading states
+* Proper fallback states
+* Accurate calculations
+
+---
+
+## OCR & EVALUATION VALIDATION
+
+Ensure:
+
+* Tender upload works
+* Bidder upload works
+* OCR processing works
+* Criteria extraction works
+* Evaluation engine works
+* Confidence scores display correctly
+* Evidence display works
+* Manual review workflow works
+
+All components must be connected.
+
+---
+
+## REPORT GENERATION VALIDATION
+
+Generated reports must:
+
+* Open correctly
+* Download correctly
+* Include evaluation results
+* Include supporting evidence
+* Include confidence scores
+* Include executive summary
+
+No broken report generation.
+
+---
+
+## AUDIT LOG VALIDATION
+
+Verify audit logs track:
+
+* Tender creation
+* Tender updates
+* Bidder uploads
+* Evaluations
+* Report generation
+* Admin actions
+
+Audit logs must store timestamps and user actions.
+
+---
+
+## ADMIN MODULE VALIDATION
+
+Verify:
+
+* User Management
+* Audit Logs
+* Reports Repository
+* Analytics
+* System Statistics
+
+All admin actions must function correctly.
+
+---
+
+## ERROR HANDLING
+
+Handle:
+
+* Invalid IDs
+* Missing records
+* API failures
+* OCR failures
+* Upload failures
+* Database failures
+* Network interruptions
+
+Display user-friendly error messages.
+
+No application crashes.
+
+---
+
+## LOADING STATES
+
+Every API call must have:
+
+* Skeleton loaders
+* Loading indicators
+* Disabled actions during processing
+
+Avoid blank screens.
+
+---
+
+## RESPONSIVE DESIGN VALIDATION
+
+Verify all pages work properly on:
+
+* Mobile
+* Tablet
+* Desktop
+
+Check:
+
+* Dashboard
+* Tender Pages
+* Bidder Pages
+* Reports
+* Analytics
+* Admin Portal
+
+---
+
+## TYPESCRIPT & BUILD VALIDATION
+
+Fix:
+
+* TypeScript errors
+* Build errors
+* Console errors
+* Runtime errors
+* Missing imports
+* Unused imports
+
+Application must run successfully with:
+
+```bash
+pnpm install
+pnpm dev
+pnpm build
+```
+
+without errors.
+
+---
+
+## FINAL DELIVERABLE
+
+After completing all fixes, provide:
+
+1. List of routes verified
+2. List of buttons/actions verified
+3. Files modified
+4. Files created
+5. Remaining known issues
+6. TypeScript status
+7. Build status
+8. Production readiness checklist
+
+The final application should feel like a real government procurement platform where every page, route, button, upload, evaluation, report, dashboard component, and admin function works correctly end-to-end with no broken functionality.

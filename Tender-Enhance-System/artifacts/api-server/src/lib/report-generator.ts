@@ -1,0 +1,335 @@
+/**
+ * PDF Report Generator
+ *
+ * Generates professional PDF evaluation reports using pdfkit.
+ * Each report includes all required sections for government/enterprise tender evaluation.
+ */
+
+import PDFDocument from "pdfkit";
+import fs from "fs";
+import path from "path";
+import { db, bidderEvaluationsTable, criterionEvaluationsTable, criteriaTable, documentsTable, biddersTable, tendersTable, usersTable, documentStatusHistoryTable, evaluationReportsTable } from "@workspace/db";
+import { eq, desc } from "drizzle-orm";
+
+const REPORTS_DIR = process.env.REPORTS_DIR || path.resolve(process.cwd(), "reports");
+
+interface ReportData {
+  evaluation: any;
+  bidder: any;
+  tender: any;
+  criteria: any[];
+  criterionEvaluations: any[];
+  documents: any[];
+  statusHistory: any[];
+  evaluator?: any;
+}
+
+export async function generateEvaluationReport(evaluationId: number, generatedBy: string): Promise<string> {
+  // Ensure reports directory exists
+  if (!fs.existsSync(REPORTS_DIR)) {
+    fs.mkdirSync(REPORTS_DIR, { recursive: true });
+  }
+
+  // Fetch all data
+  const [evaluation] = await db.select().from(bidderEvaluationsTable).where(eq(bidderEvaluationsTable.id, evaluationId));
+  if (!evaluation) throw new Error("Evaluation not found");
+
+  const [bidder] = await db.select().from(biddersTable).where(eq(biddersTable.id, evaluation.bidderId));
+  const [tender] = await db.select().from(tendersTable).where(eq(tendersTable.id, evaluation.tenderId));
+  const criteria = await db.select().from(criteriaTable).where(eq(criteriaTable.tenderId, evaluation.tenderId));
+  const criterionEvals = await db.select().from(criterionEvaluationsTable).where(eq(criterionEvaluationsTable.bidderId, evaluation.bidderId));
+  const docs = await db.select().from(documentsTable).where(eq(documentsTable.bidderId, evaluation.bidderId));
+
+  // Get status history for all documents
+  const allHistory: any[] = [];
+  for (const doc of docs) {
+    const history = await db.select().from(documentStatusHistoryTable).where(eq(documentStatusHistoryTable.documentId, doc.id));
+    allHistory.push(...history);
+  }
+
+  // Get evaluator info
+  let evaluator: any = null;
+  if (evaluation.evaluatedBy) {
+    const [user] = await db.select().from(usersTable).where(eq(usersTable.id, evaluation.evaluatedBy));
+    evaluator = user;
+  }
+
+  const reportData: ReportData = {
+    evaluation,
+    bidder,
+    tender,
+    criteria,
+    criterionEvaluations: criterionEvals,
+    documents: docs,
+    statusHistory: allHistory,
+    evaluator,
+  };
+
+  // Get current version number
+  const existingReports = await db.select().from(evaluationReportsTable)
+    .where(eq(evaluationReportsTable.evaluationId, evaluationId));
+
+  const version = existingReports.length + 1;
+  const filename = `eval-report-${bidder?.name?.replace(/\s+/g, "_")}-${evaluationId}-v${version}.pdf`;
+  const filePath = path.join(REPORTS_DIR, filename);
+
+  // Generate the PDF
+  await new Promise<void>((resolve, reject) => {
+    const doc = new PDFDocument({
+      size: "A4",
+      margins: { top: 50, bottom: 50, left: 60, right: 60 },
+      bufferPages: true,
+      info: {
+        Title: `Tender Evaluation Report - ${bidder?.name || "Unknown"}`,
+        Author: "Tender Evaluation System",
+        Subject: `Evaluation for Tender: ${tender?.title || "Unknown"}`,
+        Creator: "Tender Evaluation System",
+      },
+    });
+
+    const stream = fs.createWriteStream(filePath);
+    doc.pipe(stream);
+
+    // Page dimensions
+    const pageW = doc.page.width - doc.page.margins.left - doc.page.margins.right;
+
+    // Helper functions
+    const addPageNumber = () => {
+      const pages = doc.bufferedPageRange();
+      for (let i = 0; i < pages.count; i++) {
+        doc.switchToPage(i);
+        doc.fontSize(8).fillColor("#999999")
+          .text(`Page ${i + 1} of ${pages.count}`, 60, doc.page.height - 40, { align: "center", width: pageW });
+      }
+    };
+
+    // ========== COVER PAGE ==========
+    doc.rect(0, 0, doc.page.width, doc.page.height).fill("#1e3a5f");
+
+    doc.fontSize(28).fillColor("#ffffff")
+      .text("TENDER EVALUATION", 60, 150, { align: "center", width: pageW });
+    doc.fontSize(28)
+      .text("REPORT", { align: "center", width: pageW });
+
+    doc.moveDown(1);
+    doc.fontSize(14).fillColor("#cccccc")
+      .text("AI-Powered Evaluation System", { align: "center", width: pageW });
+
+    doc.moveDown(3);
+    doc.fontSize(12).fillColor("#ffffff")
+      .text(`Tender: ${tender?.title || "N/A"}`, { align: "center", width: pageW });
+    doc.text(`Bidder: ${bidder?.name || "N/A"}`, { align: "center", width: pageW });
+    doc.text(`Report Version: ${version}`, { align: "center", width: pageW });
+    doc.text(`Generated: ${new Date().toLocaleString()}`, { align: "center", width: pageW });
+
+    doc.moveDown(5);
+    doc.fontSize(9).fillColor("#aaaaaa")
+      .text("CONFIDENTIAL - For authorized personnel only", { align: "center", width: pageW });
+    doc.text("Generated by Tender Evaluation System", { align: "center", width: pageW });
+
+    // Helper: draw section heading
+    const drawHeading = (text: string) => {
+      doc.fontSize(14).fillColor("#1e3a5f").text(text, doc.page.margins.left);
+      const y = doc.y;
+      doc.moveTo(doc.page.margins.left, y + 2).lineTo(doc.page.margins.left + pageW, y + 2).strokeColor("#1e3a5f").lineWidth(1).stroke();
+      doc.moveDown(0.8);
+    };
+
+    // Helper: draw key-value pair
+    const drawKeyValue = (label: string, value: string) => {
+      doc.fontSize(9).fillColor("#333333").text(`${label}: ${value}`, doc.page.margins.left);
+      doc.moveDown(0.3);
+    };
+
+    // ========== SECTION 1: REPORT HEADER ==========
+    doc.addPage();
+    drawHeading("1. Report Information");
+
+    drawKeyValue("Organization", "Tender Evaluation System");
+    drawKeyValue("Tender ID", `GOK/XXX/${tender?.id || "N/A"}`);
+    drawKeyValue("Tender Title", tender?.title || "N/A");
+    drawKeyValue("Evaluation Date", evaluation.evaluatedAt ? new Date(evaluation.evaluatedAt).toLocaleString() : "N/A");
+    drawKeyValue("Report Generated", new Date().toLocaleString());
+    drawKeyValue("Evaluator", evaluator?.name || "System");
+    drawKeyValue("Report Version", String(version));
+
+    // ========== SECTION 2: BIDDER INFORMATION ==========
+    doc.moveDown(0.5);
+    drawHeading("2. Bidder Information");
+
+    drawKeyValue("Bidder Name", bidder?.name || "N/A");
+    drawKeyValue("Email", bidder?.email || "N/A");
+    drawKeyValue("Company", bidder?.company || "N/A");
+    drawKeyValue("Status", bidder?.status || "N/A");
+    drawKeyValue("Documents Submitted", String(docs.length));
+
+    // ========== SECTION 3: TENDER INFORMATION ==========
+    doc.moveDown(0.5);
+    drawHeading("3. Tender Information");
+
+    drawKeyValue("Tender Reference", `GOK/XXX/${tender?.id || "N/A"}`);
+    drawKeyValue("Description", tender?.description || "N/A");
+    drawKeyValue("Status", tender?.status || "N/A");
+    drawKeyValue("Total Criteria", String(criteria.length));
+
+    // ========== SECTION 4: DOCUMENT ANALYSIS ==========
+    doc.moveDown(0.5);
+    drawHeading("4. Document Analysis Summary");
+
+    if (docs.length === 0) {
+      doc.fontSize(9).fillColor("#999999").text("No documents uploaded.");
+    } else {
+      // Table header
+      const colWidths = [150, 60, 70, 80, 60, 70];
+      const headers = ["Document Name", "Type", "OCR Status", "Confidence", "Method", "Doc Status"];
+      let y = doc.y;
+
+      // Header row
+      doc.rect(doc.page.margins.left, y, pageW, 18).fill("#f0f0f0");
+      let x = doc.page.margins.left;
+      for (let i = 0; i < headers.length; i++) {
+        doc.fontSize(7).fillColor("#333333").text(headers[i], x + 3, y + 4, { width: colWidths[i] - 6 });
+        x += colWidths[i];
+      }
+      y += 18;
+
+      for (const doc_item of docs) {
+        const values = [
+          doc_item.originalName || doc_item.filename || "N/A",
+          doc_item.fileType || "N/A",
+          doc_item.ocrStatus || "N/A",
+          doc_item.extractionConfidence ? `${doc_item.extractionConfidence.toFixed(1)}%` : "N/A",
+          doc_item.ocrMethod || "N/A",
+          doc_item.status || "N/A",
+        ];
+        x = doc.page.margins.left;
+        for (let i = 0; i < values.length; i++) {
+          doc.fontSize(7).fillColor("#000000").text(values[i], x + 3, y + 3, { width: colWidths[i] - 6 });
+          x += colWidths[i];
+        }
+        y += 16;
+      }
+      doc.y = y;
+      doc.x = doc.page.margins.left;
+    }
+
+    // ========== SECTION 5: AI EVALUATION RESULTS ==========
+    doc.moveDown(0.5);
+    drawHeading("5. AI Evaluation Results");
+
+    // Criterion evaluation table
+    if (criterionEvals.length > 0) {
+      const evalColWidths = [100, 50, 50, 70, 60];
+      const evalHeaders = ["Criterion", "Score", "Status", "Confidence", "Source"];
+
+      let y = doc.y;
+      doc.rect(doc.page.margins.left, y, pageW, 18).fill("#f0f0f0");
+      let x = doc.page.margins.left;
+      for (let i = 0; i < evalHeaders.length; i++) {
+        doc.fontSize(7).fillColor("#333333").text(evalHeaders[i], x + 3, y + 4, { width: evalColWidths[i] - 6 });
+        x += evalColWidths[i];
+      }
+      y += 18;
+
+      for (const ce of criterionEvals) {
+        const criterion = criteria.find(c => c.id === ce.criterionId);
+        const ceScore = ce.status === "verified" ? "100%" : ce.status === "partial" ? "50%" : "0%";
+
+        const values = [
+          criterion?.name || "N/A",
+          ceScore,
+          ce.status.toUpperCase(),
+          `${ce.confidence}%`,
+          ce.sourceDocument || "N/A",
+        ];
+
+        x = doc.page.margins.left;
+        for (let i = 0; i < values.length; i++) {
+          doc.fontSize(7).fillColor("#000000").text(values[i], x + 3, y + 3, { width: evalColWidths[i] - 6 });
+          x += evalColWidths[i];
+        }
+        y += 16;
+
+        // Add evidence if available
+        if (ce.evidence) {
+          if (y > doc.page.height - 80) {
+            doc.addPage();
+            y = doc.page.margins.top;
+          }
+          doc.fontSize(6).fillColor("#888888").text(`  Evidence: ${ce.evidence}`, doc.page.margins.left, y, { width: pageW });
+          y = doc.y + 4;
+        }
+      }
+      doc.y = y;
+      doc.x = doc.page.margins.left;
+    }
+
+    // ========== SECTION 6: OVERALL SUMMARY ==========
+    doc.moveDown(0.5);
+    drawHeading("6. Overall Evaluation Summary");
+
+    drawKeyValue("Overall Score", `${evaluation.overallScore?.toFixed(1)}%`);
+    drawKeyValue("Eligibility Score", `${evaluation.eligibilityScore?.toFixed(1)}%`);
+    drawKeyValue("Experience Score", `${evaluation.experienceScore?.toFixed(1)}%`);
+    drawKeyValue("Financial Score", `${evaluation.financialScore?.toFixed(1)}%`);
+    drawKeyValue("Technical Score", `${evaluation.technicalScore?.toFixed(1)}%`);
+    drawKeyValue("Compliance Score", `${evaluation.complianceScore?.toFixed(1)}%`);
+    drawKeyValue("Confidence", `${evaluation.confidence?.toFixed(1)}%`);
+    drawKeyValue("Verdict", evaluation.overallVerdict || "N/A");
+
+    // ========== SECTION 7: RECOMMENDATIONS ==========
+    doc.moveDown(0.5);
+    drawHeading("7. Recommendations");
+
+    if (evaluation.aiSummary) {
+      doc.fontSize(9).fillColor("#000000").text(evaluation.aiSummary, doc.page.margins.left, doc.y, { width: pageW });
+    }
+
+    // ========== SECTION 8: EVALUATOR REVIEW ==========
+    doc.moveDown(0.5);
+    drawHeading("8. Evaluator Review");
+
+    drawKeyValue("Reviewed By", evaluation.reviewedBy || "Pending");
+    drawKeyValue("Reviewed At", evaluation.reviewedAt ? new Date(evaluation.reviewedAt).toLocaleString() : "Pending");
+    drawKeyValue("Review Reason", evaluation.reviewReason || "N/A");
+    drawKeyValue("Final Decision", evaluation.status);
+
+    // Signature line
+    doc.moveDown(2);
+    doc.moveTo(doc.page.margins.left, doc.y).lineTo(doc.page.margins.left + 200, doc.y).stroke("#000000");
+    doc.moveDown(0.2);
+    doc.fontSize(8).fillColor("#666666").text("Evaluator Signature & Date");
+
+    // ========== COMPACT FOOTER ==========
+    doc.moveDown(1.5);
+    doc.fontSize(7).fillColor("#999999")
+      .text("This report was auto-generated by the Tender Evaluation System. CONFIDENTIAL - For authorized personnel only.", { align: "center", width: pageW })
+      .text(`Generated on ${new Date().toLocaleString()} | Version ${version}`, { align: "center", width: pageW });
+
+    // Add page numbers
+    addPageNumber();
+
+    doc.end();
+
+    stream.on("finish", () => resolve());
+    stream.on("error", reject);
+  });
+
+  // Update evaluation with report path
+  await db.update(bidderEvaluationsTable).set({
+    reportPath: filePath,
+    reportVersion: version,
+  }).where(eq(bidderEvaluationsTable.id, evaluationId));
+
+  // Save report record
+  await db.insert(evaluationReportsTable).values({
+    evaluationId,
+    bidderId: evaluation.bidderId,
+    tenderId: evaluation.tenderId,
+    reportPath: filePath,
+    version,
+    generatedBy,
+  });
+
+  return filePath;
+}

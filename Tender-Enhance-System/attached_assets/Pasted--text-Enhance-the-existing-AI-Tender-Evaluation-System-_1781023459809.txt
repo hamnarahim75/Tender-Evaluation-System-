@@ -1,0 +1,431 @@
+```text
+Enhance the existing AI Tender Evaluation System and make it behave like a complete production-ready application.
+
+Do NOT remove or break any existing functionality.
+
+Current modules already exist:
+
+- Dashboard
+- Tender Management
+- Bidder Evaluation
+- Reports
+- Analytics
+- OCR Processing
+- User Authentication
+- Admin Module
+
+--------------------------------------------------
+
+OBJECTIVE
+
+Perform a complete application audit and ensure every feature works exactly like a real-world deployed software product.
+
+No dummy buttons.
+No dead links.
+No placeholder pages.
+No broken routes.
+No incomplete workflows.
+
+Everything visible in the UI must work correctly.
+
+--------------------------------------------------
+
+1. COMPLETE BUTTON & LINK VALIDATION
+
+Review every:
+
+- Button
+- Link
+- Sidebar Item
+- Menu Option
+- Dropdown Action
+- Table Action
+- Icon Button
+- Card Action
+
+Requirements:
+
+- Every button must perform a valid action.
+- Every link must navigate correctly.
+- Every route must load successfully.
+- Every action must provide proper feedback.
+- Remove all dead actions.
+
+Examples:
+
+Create Tender → Works
+
+Edit Tender → Works
+
+Delete Tender → Works
+
+Generate Report → Works
+
+Download Report → Works
+
+View Analytics → Works
+
+Admin Dashboard → Works
+
+--------------------------------------------------
+
+2. COMPLETE ROUTE VALIDATION
+
+Verify all routes referenced anywhere in the application.
+
+Examples:
+
+/dashboard
+
+/tenders
+
+/tenders/new
+
+/tenders/:id
+
+/tenders/:id/report
+
+/evaluation
+
+/reports
+
+/analytics
+
+/admin
+
+/users
+
+/audit-logs
+
+/settings
+
+Requirements:
+
+- No broken routes.
+- No blank pages.
+- No routing errors.
+- No internal 404 pages.
+
+--------------------------------------------------
+
+3. COMPLETE CRUD OPERATIONS
+
+Tender Management
+
+Support:
+
+- Create Tender
+- View Tender
+- Edit Tender
+- Delete Tender
+- Search Tender
+- Filter Tender
+- Status Updates
+
+Bidder Management
+
+Support:
+
+- Add Bidder
+- Edit Bidder
+- Delete Bidder
+- View Bidder
+- Upload Documents
+
+Evaluation Management
+
+Support:
+
+- Run Evaluation
+- Re-run Evaluation
+- Save Results
+- View Results
+- Export Results
+
+Reports
+
+Support:
+
+- Generate Report
+- View Report
+- Download Report
+- Delete Report
+
+--------------------------------------------------
+
+4. DASHBOARD FUNCTIONALITY
+
+Verify all dashboard widgets.
+
+Examples:
+
+- Total Tenders
+- Active Tenders
+- Total Bidders
+- Eligible Bidders
+- Needs Review
+- Evaluations Completed
+- Reports Generated
+
+Requirements:
+
+- Display real data.
+- Update automatically.
+- Show loading states.
+- Handle empty data correctly.
+
+Dashboard cards should navigate to their respective pages.
+
+--------------------------------------------------
+
+5. ANALYTICS VALIDATION
+
+Verify all charts.
+
+Examples:
+
+- Pie Charts
+- Bar Charts
+- Trend Charts
+- Evaluation Distribution
+- Tender Statistics
+
+Requirements:
+
+- Accurate calculations.
+- Correct data source.
+- Responsive design.
+- Loading state support.
+- Empty state support.
+
+--------------------------------------------------
+
+6. OCR & DOCUMENT PROCESSING
+
+Verify OCR workflow completely.
+
+Supported files:
+
+- PDF
+- Scanned PDF
+- JPG
+- JPEG
+- PNG
+
+Workflow:
+
+Upload Document
+
+→ OCR Processing
+
+→ Text Extraction
+
+→ Preview
+
+→ Evaluation Pipeline
+
+Requirements:
+
+- OCR status tracking
+- Processing progress
+- Confidence score
+- Error handling
+- Store extracted text
+
+--------------------------------------------------
+
+7. REPORT GENERATION
+
+Verify report generation module.
+
+Reports must include:
+
+- Tender Information
+- Bidder Details
+- Eligibility Status
+- Evaluation Summary
+- Evidence
+- Confidence Scores
+- Recommendations
+
+Requirements:
+
+- View Report
+- Download PDF
+- Print Report
+
+--------------------------------------------------
+
+8. ADMIN PANEL COMPLETION
+
+Create or complete Admin Dashboard.
+
+Features:
+
+User Management
+
+- View Users
+- Create Users
+- Edit Users
+- Delete Users
+- Assign Roles
+
+System Monitoring
+
+- Total Users
+- Active Users
+- System Statistics
+- Evaluation Statistics
+
+Platform Configuration
+
+- Manage Evaluation Rules
+- Manage Thresholds
+- Manage System Settings
+
+--------------------------------------------------
+
+9. AUDIT LOG SYSTEM
+
+Implement complete audit tracking.
+
+Track:
+
+- Login Activity
+- Tender Creation
+- Tender Updates
+- Tender Deletion
+- Bidder Uploads
+- Evaluations
+- Report Generation
+- Admin Actions
+
+Display:
+
+- User
+- Action
+- Timestamp
+- Entity Affected
+
+--------------------------------------------------
+
+10. FORM VALIDATION
+
+Review every form.
+
+Requirements:
+
+- Required field validation
+- Inline validation messages
+- Success notifications
+- Error notifications
+- Disabled submit during processing
+
+Forms should never fail silently.
+
+--------------------------------------------------
+
+11. FILE UPLOAD VALIDATION
+
+Verify upload workflows.
+
+Requirements:
+
+- Progress indicator
+- Success message
+- Error message
+- Invalid file handling
+- Large file handling
+
+--------------------------------------------------
+
+12. ERROR HANDLING
+
+Handle:
+
+- Missing Records
+- Invalid IDs
+- Upload Failures
+- OCR Failures
+- API Failures
+- Database Failures
+- Network Failures
+
+Display professional user-friendly messages.
+
+Prevent crashes.
+
+--------------------------------------------------
+
+13. LOADING STATES
+
+Every API call must have:
+
+- Skeleton Loader
+- Loading Spinner
+- Disabled Actions During Processing
+
+No blank screens.
+
+--------------------------------------------------
+
+14. RESPONSIVE DESIGN
+
+Verify:
+
+- Mobile
+- Tablet
+- Laptop
+- Desktop
+
+Requirements:
+
+- Proper layouts
+- Responsive tables
+- Responsive charts
+- Responsive forms
+- Responsive dashboards
+
+--------------------------------------------------
+
+15. CODE QUALITY
+
+Fix:
+
+- TypeScript Errors
+- Build Errors
+- Runtime Errors
+- Missing Imports
+- Broken Imports
+- Console Errors
+
+Application must run successfully using:
+
+pnpm install
+pnpm dev
+pnpm build
+
+without errors.
+
+--------------------------------------------------
+
+FINAL DELIVERABLE
+
+After completion provide:
+
+1. Files Modified
+2. Files Created
+3. Routes Verified
+4. Buttons Fixed
+5. Links Fixed
+6. Admin Features Added
+7. OCR Features Added
+8. Reports Features Added
+9. Remaining Issues
+10. Build Status
+11. Production Readiness Status
+
+GOAL:
+
+Transform this Tender Evaluation System into a fully functional, production-quality procurement platform where every page, route, button, chart, upload workflow, OCR process, report, dashboard widget, evaluation module, and admin feature works correctly end-to-end.
+```

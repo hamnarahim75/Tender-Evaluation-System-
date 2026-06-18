@@ -1,0 +1,222 @@
+Enhance the existing AI Tender Evaluation System according to the internship project requirements.
+
+Do NOT remove or break any existing functionality.
+
+Current modules already exist:
+- Dashboard
+- Tender Management
+- Bidder Evaluation
+- Reports
+- Analytics
+
+Upgrade the platform with the following features:
+
+1. OCR DOCUMENT PROCESSING
+
+Support:
+- PDF
+- Scanned PDF
+- JPG
+- JPEG
+- PNG
+
+Workflow:
+Upload Document
+→ OCR Extraction
+→ Extracted Text Preview
+→ Evaluation Pipeline
+
+Store extracted text for future reference.
+
+Display:
+- OCR status
+- Pages processed
+- Extraction confidence
+
+--------------------------------------------------
+
+2. CRITERION LEVEL EXPLAINABILITY
+
+For every criterion display:
+
+- Criterion Name
+- Status
+- Extracted Value
+- Evidence
+- Source Document
+- Page Number
+- Confidence Score
+
+Example:
+
+GST Registration
+Status: Verified
+Evidence: GSTIN found
+Source: Bidder Document Page 2
+Confidence: 94%
+
+--------------------------------------------------
+
+3. CONFIDENCE SCORING
+
+Add confidence score for every criterion.
+
+Display as:
+- Progress Bar
+- Percentage
+- Color Coding
+
+90-100 Green
+70-89 Yellow
+Below 70 Red
+
+--------------------------------------------------
+
+4. MANUAL REVIEW QUEUE
+
+Create route:
+
+/review
+
+Display all low-confidence evaluations.
+
+Columns:
+
+- Bidder
+- Tender
+- Confidence
+- Reason
+- Review Action
+
+Support:
+
+Approve
+Reject
+Request Clarification
+
+--------------------------------------------------
+
+5. AUDIT TRAIL
+
+Track:
+
+Tender Created
+Tender Updated
+Bidder Uploaded
+Evaluation Completed
+Report Generated
+
+Create route:
+
+/audit-logs
+
+Display:
+
+User
+Action
+Timestamp
+Entity
+
+--------------------------------------------------
+
+6. BIDDER RANKING
+
+Generate ranking when multiple bidders exist.
+
+Ranking Formula:
+
+Eligibility Compliance = 50%
+Experience = 25%
+Financial Strength = 25%
+
+Display:
+
+Rank
+Bidder
+Score
+Status
+
+--------------------------------------------------
+
+7. AI EXECUTIVE SUMMARY
+
+After evaluation generate:
+
+Overall Verdict
+Summary
+Confidence
+
+Example:
+
+The bidder satisfies 7 of 8 criteria.
+GST and ISO requirements are verified.
+One project certificate is missing.
+Manual review recommended.
+
+--------------------------------------------------
+
+8. EVIDENCE VIEWER
+
+Allow users to expand each criterion and see:
+
+Source Document
+Page Number
+Extracted Text
+Matched Value
+
+--------------------------------------------------
+
+9. ADVANCED ANALYTICS PAGE
+
+Create route:
+
+/analytics
+
+Display:
+
+- Total Evaluations
+- Eligibility Rate
+- Review Cases
+- Average Confidence
+- Monthly Evaluation Trend
+- Tender Status Distribution
+
+Use Recharts.
+
+--------------------------------------------------
+
+10. ADMIN PORTAL
+
+Create:
+
+/admin
+/admin/users
+/admin/reports
+/admin/audit-logs
+
+Features:
+
+User Management
+System Statistics
+Evaluation Monitoring
+Report Repository
+
+--------------------------------------------------
+
+Technical Requirements:
+
+- Maintain existing project architecture
+- Maintain TypeScript typing
+- Use existing Tailwind + ShadCN design system
+- Add loading states
+- Add error handling
+- Keep responsive design
+- Reuse existing APIs where possible
+
+At completion provide:
+
+1. Files modified
+2. New files created
+3. Database changes
+4. API changes
+5. New dependencies required

@@ -1,0 +1,306 @@
+Use this as a **second prompt after the feature prompt**. This will force Replit Agent to focus on making the application production-ready rather than only creating UI screens.
+
+---
+
+# FUNCTIONALITY COMPLETION & QA PROMPT
+
+Review the entire Tender Evaluation System and ensure it behaves like a fully functional production web application.
+
+Do not create placeholder pages, dummy buttons, incomplete navigation, or UI elements that do not perform an action.
+
+## Navigation Validation
+
+Verify every:
+
+* Button
+* Link
+* Menu Item
+* Sidebar Item
+* Card Action
+* Dropdown Action
+* Table Action
+* Icon Button
+
+performs its intended function.
+
+There should be:
+
+* No broken links
+* No dead buttons
+* No missing routes
+* No navigation errors
+* No blank pages
+
+---
+
+## Route Validation
+
+Verify all routes exist and load correctly.
+
+Examples:
+
+```text
+/
+```
+
+```text
+/dashboard
+```
+
+```text
+/tenders
+```
+
+```text
+/tenders/new
+```
+
+```text
+/tenders/:id
+```
+
+```text
+/tenders/:id/report
+```
+
+```text
+/bidders
+```
+
+```text
+/review
+```
+
+```text
+/analytics
+```
+
+```text
+/admin
+```
+
+```text
+/admin/users
+```
+
+```text
+/admin/reports
+```
+
+```text
+/admin/audit-logs
+```
+
+If any route is referenced anywhere in the application but does not exist, create it.
+
+---
+
+## CRUD Functionality
+
+Ensure all major entities support complete operations.
+
+### Tenders
+
+* Create Tender
+* View Tender
+* Edit Tender
+* Delete Tender
+* Search Tender
+* Filter Tender
+
+### Bidders
+
+* Add Bidder
+* Upload Documents
+* Edit Bidder
+* Delete Bidder
+* View Evaluation
+
+### Evaluations
+
+* Generate Evaluation
+* Re-run Evaluation
+* View Details
+* Export Results
+
+### Reports
+
+* Generate Report
+* Download PDF
+* View Report
+* Delete Report
+
+---
+
+## Form Validation
+
+Every form must have:
+
+* Required field validation
+* Error messages
+* Success messages
+* Loading states
+* Disabled submit button during processing
+
+No form should silently fail.
+
+---
+
+## File Upload Validation
+
+Ensure upload components work correctly.
+
+Support:
+
+* PDF
+* DOCX
+* JPG
+* JPEG
+* PNG
+
+Show:
+
+* Upload Progress
+* Upload Success
+* Upload Error
+
+Handle invalid file types gracefully.
+
+---
+
+## Loading States
+
+Every API request should show:
+
+* Spinner
+* Skeleton
+* Progress Indicator
+
+Avoid blank screens while loading.
+
+---
+
+## Error Handling
+
+Handle:
+
+* Missing data
+* Failed API requests
+* Network failures
+* Invalid IDs
+* Missing documents
+
+Display user-friendly messages.
+
+No console-breaking errors.
+
+---
+
+## Dashboard Validation
+
+Verify all dashboard cards display real data.
+
+Check:
+
+* Total Tenders
+* Total Bidders
+* Eligible Count
+* Needs Review Count
+* Charts
+* Recent Tenders
+
+All cards should link to the correct pages.
+
+---
+
+## Analytics Validation
+
+Ensure charts render correctly.
+
+No empty chart containers.
+
+Display fallback messages when data is unavailable.
+
+---
+
+## Report Validation
+
+Generated reports must:
+
+* Open correctly
+* Download correctly
+* Include evaluation results
+* Include supporting evidence
+* Include summary information
+
+---
+
+## Data Consistency
+
+Ensure:
+
+* Counts match database records
+* Deleted records disappear everywhere
+* Updated records refresh immediately
+* Dashboard metrics stay synchronized
+
+---
+
+## Mobile Responsiveness
+
+Verify:
+
+* Dashboard
+* Tender Pages
+* Evaluation Pages
+* Analytics
+* Admin Pages
+
+work properly on:
+
+* Mobile
+* Tablet
+* Desktop
+
+---
+
+## Code Quality
+
+Remove:
+
+* Dead code
+* Unused imports
+* Broken components
+* Placeholder text
+* Dummy data
+
+Fix:
+
+* TypeScript errors
+* Console errors
+* Build errors
+
+Application should run successfully with:
+
+```bash
+pnpm install
+pnpm dev
+pnpm build
+```
+
+without errors.
+
+---
+
+## Final Deliverable
+
+Provide:
+
+1. List of all routes
+2. List of all working buttons/actions
+3. Remaining known issues
+4. TypeScript status
+5. Build status
+6. Production readiness checklist
+
+Goal: The application should behave like a real deployed government procurement platform, where every button, link, route, upload, evaluation, report, and dashboard component is fully functional and connected end-to-end.

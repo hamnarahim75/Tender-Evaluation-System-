@@ -1,0 +1,313 @@
+Enhance the existing AI Tender Evaluation System by implementing a completely separate Admin Authentication and Admin Portal.
+
+Do NOT remove or break any existing functionality.
+
+--------------------------------------------------
+
+OBJECTIVE
+
+The platform must support two completely separate user experiences:
+
+1. Normal Users
+   - Tender Officers
+   - Procurement Staff
+   - Evaluators
+
+2. System Administrators
+
+Administrators must NOT use the normal user login page.
+
+Administrators must have their own dedicated login page, dashboard, routes, permissions, and navigation.
+
+--------------------------------------------------
+
+1. SEPARATE ADMIN LOGIN PAGE
+
+Create:
+
+/admin/login
+
+Requirements:
+
+- Professional admin login UI
+- Different design from user login
+- Admin branding
+- Email field
+- Password field
+- Show/Hide Password
+- Remember Me
+- Forgot Password
+- Login Button
+
+Only administrators can log in through this page.
+
+--------------------------------------------------
+
+2. ROLE-BASED AUTHENTICATION
+
+Implement roles:
+
+- Admin
+- Evaluator
+- Procurement Officer
+- Tender Manager
+
+Requirements:
+
+Normal users:
+
+/login
+
+Admin users:
+
+/admin/login
+
+If a non-admin tries to access admin routes:
+
+- Deny access
+- Redirect to login
+- Show unauthorized message
+
+--------------------------------------------------
+
+3. ADMIN ROUTE PROTECTION
+
+Protect all admin pages.
+
+Examples:
+
+/admin
+/admin/dashboard
+/admin/users
+/admin/tenders
+/admin/reports
+/admin/analytics
+/admin/settings
+/admin/audit-logs
+
+Only Admin role can access.
+
+--------------------------------------------------
+
+4. SEPARATE ADMIN DASHBOARD
+
+Create a dedicated Admin Dashboard.
+
+Route:
+
+/admin/dashboard
+
+Dashboard should display:
+
+- Total Users
+- Active Users
+- Total Tenders
+- Total Evaluations
+- Total Reports
+- System Health
+- OCR Usage Statistics
+- Recent Activities
+- Audit Logs
+
+Use charts and KPI cards.
+
+--------------------------------------------------
+
+5. ADMIN SIDEBAR
+
+Create dedicated admin navigation.
+
+Menu Items:
+
+Dashboard
+
+User Management
+
+Tender Management
+
+Evaluation Monitoring
+
+Reports
+
+Analytics
+
+OCR Monitoring
+
+Audit Logs
+
+System Settings
+
+Role Management
+
+Logout
+
+This sidebar must be completely separate from the user sidebar.
+
+--------------------------------------------------
+
+6. USER MANAGEMENT MODULE
+
+Admin can:
+
+- View Users
+- Create Users
+- Edit Users
+- Delete Users
+- Activate Users
+- Deactivate Users
+- Reset Passwords
+- Assign Roles
+
+Display:
+
+- Name
+- Email
+- Role
+- Status
+- Last Login
+
+--------------------------------------------------
+
+7. ROLE MANAGEMENT
+
+Admin can:
+
+- Create Roles
+- Edit Roles
+- Delete Roles
+- Assign Permissions
+
+Permissions examples:
+
+Tender Create
+
+Tender Edit
+
+Tender Delete
+
+Bidder Evaluation
+
+Report Generation
+
+Analytics Access
+
+User Management
+
+System Configuration
+
+--------------------------------------------------
+
+8. ADMIN AUDIT LOGS
+
+Track:
+
+- Login Attempts
+- User Creation
+- User Updates
+- User Deletion
+- Tender Creation
+- Tender Updates
+- Evaluations
+- Report Downloads
+- Settings Changes
+
+Display:
+
+- User
+- Action
+- Date
+- Time
+- IP Address
+- Status
+
+--------------------------------------------------
+
+9. SYSTEM SETTINGS
+
+Admin can configure:
+
+- Evaluation Thresholds
+- OCR Settings
+- Report Templates
+- Notification Settings
+- System Preferences
+
+Changes must persist in database.
+
+--------------------------------------------------
+
+10. ADMIN SECURITY
+
+Implement:
+
+- Route Guards
+- Session Validation
+- Role Validation
+- Unauthorized Access Protection
+
+Admin pages must never be accessible without admin authentication.
+
+--------------------------------------------------
+
+11. ADMIN LOGIN FLOW
+
+Workflow:
+
+Admin visits:
+
+/admin/login
+
+→ Enter Credentials
+
+→ Authentication Check
+
+→ Verify Admin Role
+
+→ Redirect to
+
+/admin/dashboard
+
+Invalid credentials:
+
+→ Show error message
+
+Non-admin account:
+
+→ Access denied
+
+--------------------------------------------------
+
+12. UI REQUIREMENTS
+
+Admin portal should look like an enterprise SaaS dashboard.
+
+Use:
+
+- Professional layout
+- Modern sidebar
+- Statistics cards
+- Data tables
+- Charts
+- Activity feeds
+- Responsive design
+
+--------------------------------------------------
+
+FINAL DELIVERABLE
+
+Provide:
+
+1. Admin Login Page
+2. Admin Dashboard
+3. User Management Module
+4. Role Management Module
+5. Audit Logs Module
+6. System Settings Module
+7. Protected Admin Routes
+8. Role-Based Authentication
+9. Admin Sidebar Navigation
+10. Security Validation
+
+GOAL:
+
+Create a fully independent Admin Portal with its own login page, authentication system, dashboard, navigation, permissions, and management tools, completely separated from the normal user experience.
